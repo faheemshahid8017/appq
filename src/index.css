@@ -1,0 +1,373 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =====================================================================
+   Checkers Kids — Sunny Montessori Toy-Box Theme (Light default)
+   & Cozy Starry Bedtime Theme (Dark mode)
+   ===================================================================== */
+
+:root {
+  /* Sunny Toy-Box Light Palette (default) */
+  --bg-page: #fff9ec;
+  --bg-page-accent: #e8f6ff;
+  --bg-page-accent-2: #edf9ee;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #fffdf7;
+  --bg-surface-sunken: #f4efe4;
+  --border-subtle: rgba(120, 86, 46, 0.14);
+  --border-strong: rgba(120, 86, 46, 0.28);
+  --text-primary: #2a2017;
+  --text-secondary: #564435;
+  --text-muted: #766251;
+  --accent-primary: #f97316;
+  --accent-primary-hover: #ea580c;
+  --accent-primary-ink: #ffffff;
+  --accent-danger: #e11d48;
+  --accent-success: #16a34a;
+  --accent-warning: #d97706;
+  --focus-ring: #0ea5e9;
+
+  /* Meadow & Maple Wooden Board (default) */
+  --frame-bg: #c67f3d;
+  --frame-border: #9a5a22;
+  --sq-light: #fff6e3;
+  --sq-light-2: #f7e9cb;
+  --sq-dark: #4f9d69;
+  --sq-dark-2: #418758;
+  --sq-coord: #fff7e6;
+
+  /* Cheerful Toy-Box Pieces: Cherry Red vs Sky Blue */
+  --piece-red-top: #ff7a7a;
+  --piece-red-mid: #ef4444;
+  --piece-red-bot: #b91c1c;
+  --piece-red-rim: #ffe0e0;
+  --piece-red-ink: #450a0a;
+
+  --piece-black-top: #7cc4ff;
+  --piece-black-mid: #2563eb;
+  --piece-black-bot: #1d4ed8;
+  --piece-black-rim: #dbeafe;
+  --piece-black-ink: #0b2447;
+
+  /* Soft Friendly Toy Shadows & Chunky Radii */
+  --shadow-card: 0 8px 24px rgba(120, 86, 46, 0.09);
+  --shadow-dialog: 0 22px 54px rgba(42, 32, 23, 0.24);
+  --shadow-board: 0 18px 40px rgba(74, 52, 28, 0.22);
+  --radius-chip: 8px;
+  --radius-btn: 14px;
+  --radius-card: 18px;
+  --radius-dialog: 22px;
+}
+
+/* Cozy Starry Bedtime Dark Mode */
+html.dark {
+  --bg-page: #182135;
+  --bg-page-accent: #22304d;
+  --bg-page-accent-2: #1c2c3f;
+  --bg-surface: #212c44;
+  --bg-surface-elevated: #2a3754;
+  --bg-surface-sunken: #151d30;
+  --border-subtle: rgba(203, 219, 255, 0.14);
+  --border-strong: rgba(203, 219, 255, 0.28);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-primary: #fb923c;
+  --accent-primary-hover: #f97316;
+  --accent-primary-ink: #1e1307;
+  --accent-danger: #fb7185;
+  --accent-success: #4ade80;
+  --accent-warning: #fbbf24;
+  --focus-ring: #38bdf8;
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.34);
+  --shadow-dialog: 0 22px 54px rgba(0, 0, 0, 0.56);
+  --shadow-board: 0 20px 44px rgba(0, 0, 0, 0.48);
+  --sq-coord: #fef3c7;
+}
+
+/* Board Theme: Ocean Sky */
+[data-board-theme="midnight"] {
+  --frame-bg: #26609c;
+  --frame-border: #1d4a7a;
+  --sq-light: #edf7ff;
+  --sq-light-2: #d8eeff;
+  --sq-dark: #3b82c4;
+  --sq-dark-2: #2e6ca8;
+  --sq-coord: #f0f9ff;
+}
+
+/* Board Theme: Berry Picnic */
+[data-board-theme="emerald"] {
+  --frame-bg: #9b4b7a;
+  --frame-border: #7a355e;
+  --sq-light: #fff3f8;
+  --sq-light-2: #fce2ed;
+  --sq-dark: #c85f8f;
+  --sq-dark-2: #b04b79;
+  --sq-coord: #fff1f2;
+}
+
+/* High Contrast / Color-Blind Safe Palette */
+html.high-contrast {
+  --piece-red-top: #ff8c42;
+  --piece-red-mid: #ea580c;
+  --piece-red-bot: #9a3412;
+  --piece-red-rim: #fef08a;
+  --piece-red-ink: #431407;
+  --piece-black-top: #38bdf8;
+  --piece-black-mid: #0284c7;
+  --piece-black-bot: #075985;
+  --piece-black-rim: #e0f2fe;
+  --piece-black-ink: #082f49;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 12% 8%, var(--bg-page-accent) 0%, transparent 44%),
+    radial-gradient(circle at 90% 12%, var(--bg-page-accent-2) 0%, transparent 46%),
+    var(--bg-page);
+  color: var(--text-primary);
+  font-family:
+    "Nunito", ui-rounded, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    "Noto Sans", "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq",
+    "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family:
+    "Fredoka", "Nunito", ui-rounded, "Noto Nastaliq Urdu",
+    "Noto Sans Devanagari", sans-serif;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html[lang="ur"] body {
+  line-height: 1.85;
+}
+
+html[lang="ur"] select,
+html[lang="ur"] button {
+  line-height: 1.6;
+}
+
+html[lang="hi"] body {
+  line-height: 1.62;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus rings visible in every theme (skip programmatically focused modal panels) */
+:focus-visible:not([tabindex="-1"]) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Board keeps strict LTR layout even when UI is Urdu RTL */
+.board-ltr {
+  direction: ltr !important;
+}
+
+.board-frame {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 3px,
+      transparent 3px,
+      transparent 12px
+    ),
+    linear-gradient(145deg, var(--frame-bg) 0%, var(--frame-border) 100%);
+  border: 3px solid var(--frame-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-board), inset 0 3px 0 rgba(255, 255, 255, 0.3), inset 0 -4px 0 rgba(0, 0, 0, 0.16);
+  contain: layout paint;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sq-light-wood {
+  background: linear-gradient(145deg, var(--sq-light) 0%, var(--sq-light-2) 100%);
+}
+
+.sq-dark-wood {
+  background: linear-gradient(145deg, var(--sq-dark) 0%, var(--sq-dark-2) 100%);
+}
+
+/* Tactile chunky toy-box wooden pieces */
+.piece-classic-red {
+  background: radial-gradient(circle at 34% 26%, var(--piece-red-top) 0%, var(--piece-red-mid) 60%, var(--piece-red-bot) 100%);
+  box-shadow:
+    0 5px 0 var(--piece-red-bot),
+    0 7px 12px rgba(0, 0, 0, 0.28),
+    inset 0 2px 4px rgba(255, 255, 255, 0.45);
+  border: 2.5px solid var(--piece-red-rim);
+}
+
+.piece-classic-black {
+  background: radial-gradient(circle at 34% 26%, var(--piece-black-top) 0%, var(--piece-black-mid) 60%, var(--piece-black-bot) 100%);
+  box-shadow:
+    0 5px 0 var(--piece-black-bot),
+    0 7px 12px rgba(0, 0, 0, 0.28),
+    inset 0 2px 4px rgba(255, 255, 255, 0.42);
+  border: 2.5px solid var(--piece-black-rim);
+}
+
+.piece-flat-red {
+  background: var(--piece-red-mid);
+  border: 3px solid var(--piece-red-rim);
+  box-shadow: 0 4px 0 var(--piece-red-bot), 0 6px 10px rgba(0, 0, 0, 0.2);
+}
+
+.piece-flat-black {
+  background: var(--piece-black-mid);
+  border: 3px solid var(--piece-black-rim);
+  box-shadow: 0 4px 0 var(--piece-black-bot), 0 6px 10px rgba(0, 0, 0, 0.2);
+}
+
+.piece-ring-red {
+  background: radial-gradient(circle, var(--piece-red-mid) 0%, var(--piece-red-mid) 58%, var(--piece-red-rim) 60%, var(--piece-red-rim) 72%, var(--piece-red-top) 74%, var(--piece-red-bot) 100%);
+  border: 2.5px solid var(--piece-red-rim);
+  box-shadow: 0 5px 0 var(--piece-red-bot), 0 7px 10px rgba(0, 0, 0, 0.24);
+}
+
+.piece-ring-black {
+  background: radial-gradient(circle, var(--piece-black-mid) 0%, var(--piece-black-mid) 58%, var(--piece-black-rim) 60%, var(--piece-black-rim) 72%, var(--piece-black-top) 74%, var(--piece-black-bot) 100%);
+  border: 2.5px solid var(--piece-black-rim);
+  box-shadow: 0 5px 0 var(--piece-black-bot), 0 7px 10px rgba(0, 0, 0, 0.24);
+}
+
+@keyframes capturePulse {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.95), 0 5px 0 rgba(0, 0, 0, 0.25);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.06);
+    box-shadow: 0 0 0 5px rgba(253, 224, 71, 1), 0 8px 16px rgba(245, 158, 11, 0.55);
+  }
+}
+
+.mandatory-pulse {
+  animation: capturePulse 1.15s ease-in-out infinite;
+}
+
+@keyframes hintGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(249, 115, 22, 0.45);
+  }
+}
+
+.idle-hint-glow {
+  animation: hintGlow 1.9s ease-in-out infinite;
+}
+
+@keyframes shakeInvalid {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-3px); }
+}
+
+.board-shake {
+  animation: shakeInvalid 0.26s ease-out;
+}
+
+@keyframes crownPop {
+  0% { transform: scale(0.35) rotate(-22deg); opacity: 0; }
+  60% { transform: scale(1.28) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.crown-pop {
+  animation: crownPop 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes captureFade {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: scale(0.15) rotate(24deg); opacity: 0; }
+}
+
+.piece-capturing {
+  animation: captureFade 0.26s ease-in forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(-16px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(420px) rotate(560deg); opacity: 0; }
+}
+
+.confetti-particle {
+  position: absolute;
+  top: -12px;
+  width: 10px;
+  height: 14px;
+  border-radius: 3px;
+  pointer-events: none;
+  animation: confettiFall 2.6s ease-in forwards;
+}
+
+/* Reduced motion & reduced effects */
+@media (prefers-reduced-motion: reduce) {
+  .mandatory-pulse,
+  .idle-hint-glow,
+  .board-shake,
+  .crown-pop,
+  .confetti-particle {
+    animation: none !important;
+  }
+}
+
+.reduce-effects .mandatory-pulse,
+.reduce-effects .idle-hint-glow,
+.reduce-effects .confetti-particle {
+  animation: none !important;
+}
+
+/* Forced colors high accessibility */
+@media (forced-colors: active) {
+  .board-frame {
+    border: 2px solid CanvasText;
+  }
+  button {
+    border: 1px solid ButtonText;
+  }
+}
+
+/* Safe-area padding helper */
+.safe-pad {
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Print stylesheet: board and move list only */
+@media print {
+  header,
+  .no-print,
+  dialog {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .print-only-area {
+    display: block !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}

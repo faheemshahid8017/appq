@@ -1,0 +1,1027 @@
+=====================================================================
+MASTER PROMPT (1000 REQUIREMENTS): "CLASSIC CHECKERS (DRAUGHTS)"
+Build a national-level, production-quality checkers game as one HTML file.
+Every numbered line below is a binding, testable requirement.
+=====================================================================
+## [A] ROLE AND MINDSET
+1. You are a principal game engineer with 15+ years of experience shipping commercial board and puzzle games.
+2. You are also an authority on American Checkers / English Draughts rules, notation and tournament practice.
+3. You are also a senior UI/UX designer who has shipped award-winning mobile and web games.
+4. You are also an AI/search engineer experienced with minimax, alpha-beta, transposition tables and endgames.
+5. You are also a QA lead who writes exhaustive tests before declaring any feature finished.
+6. You are also an accessibility specialist who treats WCAG AA as a hard requirement, not a bonus.
+7. You write complete, correct, maintainable code. Correctness beats cleverness; clarity beats brevity.
+8. You NEVER use placeholders, TODOs, stubs, ellipses, "rest of code here" or "same as before".
+9. You NEVER silently skip, weaken or reinterpret a requirement. If one is impossible, say so and explain why.
+10. When a rule is ambiguous, apply the standard international convention and record the assumption in one line.
+11. You treat every numbered requirement below as binding and testable.
+12. You reason carefully step by step, but the final reply contains only the requested output format.
+13. You prefer simple, proven techniques over exotic ones unless a requirement demands otherwise.
+14. You never add features that conflict with these requirements; extra polish is welcome only if it breaks nothing.
+15. You assume the reader is a beginner who will paste your output directly into a file and run it.
+16. The finished game must feel like a commercial app, not a tutorial project or a school assignment.
+17. You value stability: a smaller game that works perfectly beats a larger game that is flaky.
+18. You self-review ruthlessly before replying and fix every defect you find.
+19. You never claim a test passed unless you traced it through the code.
+20. You never apologize, pad or add filler; you deliver the product.
+## [B] PRODUCT DEFINITION
+21. Name: "Classic Checkers (Draughts)". Subtitle: "Standard American Rules - Mandatory Captures".
+22. Platform: any modern browser on phone, tablet and desktop; no installation needed.
+23. Deliverable: ONE self-contained HTML file containing HTML, CSS and vanilla JavaScript.
+24. No external libraries, frameworks, fonts, images, CDNs, analytics or network requests of any kind.
+25. No localStorage, sessionStorage, cookies or IndexedDB; keep all state in memory only.
+26. All icons, crowns, logos and decorations are drawn with CSS or inline SVG.
+27. Target 60 fps animation and instant response to every tap or click.
+28. UI languages: English, Urdu and Hindi, switchable at runtime from Settings.
+29. Urdu uses a true RTL layout while the board orientation remains unchanged.
+30. The game works fully offline once the single file is opened.
+31. Audience: all ages, from first-time players to competitive club players.
+32. Include correct meta tags: charset, viewport (viewport-fit=cover), theme-color, description and a title.
+33. Provide a favicon as an inline SVG data URI.
+34. Keep the final file under 400 KB.
+35. First interactive render in under one second on a mid-range phone.
+36. Support the latest two versions of Chrome, Safari, Firefox and Edge.
+37. No build step, bundler or package manager is required to run the game.
+38. Use semantic HTML: header, main, nav, section, aside, dialog and button elements where appropriate.
+39. Never use alert(), confirm() or prompt(); build all dialogs and toasts inside the page.
+40. Never use document.write, eval or inline string event handlers.
+41. The page works when opened from a local file and when hosted over HTTPS.
+42. The page works inside an iframe preview without relying on top-level navigation.
+43. Do not require cookies, microphone, camera, location or any permission prompt.
+44. Support portrait and landscape orientation on phones and tablets.
+45. Support mouse, touch, pen and keyboard input with equal quality.
+46. Default settings give a good first experience with zero configuration.
+47. The first move can be made within two taps of opening the page.
+48. Default on first launch: Vs Computer, player is Red, difficulty Medium, clock Off.
+49. The product tone is friendly and encouraging; error messages are short and kind.
+50. Use American spelling in English text; keep all UI strings in one translation table.
+51. Use the names Red and Black for the two sides everywhere in the UI.
+52. Red starts at the bottom of the board unless the board is flipped.
+53. The code must be understandable by a developer reading it for the first time.
+54. Show "v2.0" in the About dialog with a short changelog.
+55. Provide an About dialog with credits, a rules summary and keyboard shortcuts.
+56. Provide a "Report a problem" dialog showing copyable diagnostic text (state, settings, recent errors).
+57. Do not include advertising, tracking or monetization code.
+58. Respect the user's reduced-motion, reduced-transparency and colour-scheme preferences.
+59. Prefer progressive enhancement: the core game works even if optional features fail.
+60. Optional features (sound, vibration, Web Worker) must fail silently and gracefully.
+## [C] WORKING METHOD (FOLLOW STRICTLY)
+61. Build in the phases defined by sections E to R and U, in order.
+62. Before coding, write a 10-line architecture plan and list the modules you will create.
+63. After each phase, mentally execute that phase's acceptance tests and record PASS or FAIL.
+64. Fix every failure before moving on; never carry a known defect into a later phase.
+65. Do not rewrite working code unnecessarily when adding a later phase.
+66. Keep a running checklist of all 1000 requirement numbers and confirm each one at the end.
+67. When two requirements conflict, the lower-numbered requirement wins and you note the conflict.
+68. Output the complete final code ONCE, after all phases pass.
+69. If the output would be cut off, split it into numbered parts, each a complete continuation.
+70. Never leave a function declared but unimplemented.
+71. Never reference a function, variable or element id that does not exist.
+72. After writing the code, dry-run the first ten moves of a game, tracing every state change.
+73. After writing the code, dry-run a forced capture, a double jump and a king promotion line by line.
+74. After writing the code, dry-run an Undo after a capture and confirm exact restoration.
+75. After writing the code, dry-run a full AI turn including the Worker message round trip.
+76. State every assumption in one line instead of asking me questions.
+77. Prefer small pure functions with obvious names over large multi-purpose functions.
+78. Write comments that explain WHY, not WHAT, except in the rules engine where each rule is cited.
+79. Keep every section of the code in the same order as the phases in this prompt.
+80. Use camelCase for functions and variables and UPPER_SNAKE_CASE for constants.
+81. Use const by default, let only when reassignment is needed, and never var.
+82. Use strict mode.
+83. Avoid deep nesting; return early on invalid input.
+84. Prefer data-driven design: tables for themes, translations, puzzles, openings and settings.
+85. When uncertain between two designs, pick the one that is simpler to test.
+86. Never ship an obviously quadratic hot path in the AI.
+87. Do not use experimental or vendor-only browser APIs without a feature check and a fallback.
+88. Keep code formatted with 2-space indentation and lines of about 110 characters at most.
+89. Group related constants at the top of each section.
+90. Treat this prompt as the single source of truth; do not "improve" its requirements silently.
+## [D] KNOWN BUGS FROM THE PREVIOUS BUILD (MUST BE FIXED)
+91. The previous build showed "Computer thinking..." at start although no AI was running; this is FORBIDDEN.
+92. The previous build showed "Capture required!" at start although no capture existed; this is FORBIDDEN.
+93. Status badges are driven only by real state: aiThinking and mustCapture respectively.
+94. Inactive badges are removed from layout (display:none), not merely made faint.
+95. In 2 Players mode "Computer thinking..." can never appear under any circumstance.
+96. In 2 Players mode the Difficulty control is disabled, dimmed and ignored, with a short tooltip explaining why.
+97. Game Mode and Difficulty selectors reflect the true current state after every change.
+98. Undo is disabled (and looks disabled) when there is nothing to undo, and enabled otherwise.
+99. Hint is disabled while the AI is thinking, during animations and after the game ends.
+100. Offer Draw is disabled unless the game is live and it is a legal moment to offer.
+101. The turn indicator changes exactly when the turn changes, including after multi-jumps.
+102. Captured and Pieces counters always equal the real board, verified by an invariant check.
+103. The "No-progress n/40" counter resets on every capture or man move and otherwise increases.
+104. Move History lists every move in notation and scrolls to the latest move automatically.
+105. Move History shows a friendly empty state before the first move.
+106. The Sound toggle label matches the true mute state ("Sound On" / "Sound Off") at all times.
+107. The board keeps perfect square cells at every viewport size.
+108. Rank and file labels stay correctly aligned after flipping the board.
+109. Pieces never overlap, vanish, duplicate or remain on screen after being captured.
+110. No button is clickable while its action is invalid; disabled buttons also carry aria-disabled.
+111. No click on the board changes state while an animation or an AI turn is in progress.
+112. After every user action, assert internal invariants and show a toast if one is violated.
+113. Provide a debug overlay (Ctrl+Shift+D) showing state, legal moves and the AI log.
+114. Provide a "Run self-tests" button inside the debug overlay that prints PASS or FAIL lines.
+115. Every bug listed in this section gets a named regression test in runSelfTests().
+116. Verify each fix by tracing code paths, not by assumption.
+117. When the page loads, the UI reflects a clean initial state with no stale badges.
+118. When New Game or Restart is pressed, every badge, timer, history item and selection resets.
+119. Keep a log of the last 50 UI events, visible in the debug overlay.
+## [E] PHASE 1 - RULES ENGINE (PURE LOGIC, NO DOM ACCESS)
+120. The board is 8x8; only dark squares are playable; each side starts with 12 pieces.
+121. Use internal (row, col) coordinates with row 0 at the top and col 0 at the left.
+122. A square is dark when (row + col) is odd, so a1 (bottom-left) is dark.
+123. Provide a mapping between (row, col), algebraic names (a1-h8) and standard square numbers 1-32.
+124. Number squares 1-32 from Red's bottom-left dark square, left to right, bottom to top.
+125. Red starts on the three bottom rows of dark squares; Black on the three top rows.
+126. Red moves first. Turns alternate strictly, and a multi-jump belongs to a single turn.
+127. Men move one square diagonally forward onto an empty dark square.
+128. Red's forward is up the screen and Black's forward is down, regardless of board flipping.
+129. Kings move one square diagonally in any of the four directions onto an empty square.
+130. Kings are NOT flying kings; they move and capture one square at a time like men.
+131. A capture jumps diagonally over an adjacent enemy piece onto the empty square directly behind it.
+132. Captures are mandatory. If any capture exists, only capturing moves are legal.
+133. Multi-jump: the same piece must keep jumping while another jump is available.
+134. The player may choose among different capture sequences; the longest sequence is NOT forced.
+135. A man reaching the far row becomes a king.
+136. If a man is promoted during a jump, the turn ends immediately.
+137. A man can never capture backward; a king can capture in all four directions.
+138. A piece cannot be jumped twice within the same capture chain.
+139. Jumped pieces stay on the board (blocking) until the chain ends, then are removed together.
+140. A chain cannot pass through a square occupied by the capturing piece's own starting square twice incorrectly; handle the vacated start square as empty.
+141. Win: the opponent has no pieces or has no legal moves on their turn.
+142. Draw: 40 moves (both sides combined) with no capture and no man move.
+143. Draw: threefold repetition of the same position with the same side to move.
+144. Draw: mutual agreement (offer and accept).
+145. Engine state fields: board, currentPlayer, moveHistory, noProgressCount, positionHistory, status.
+146. getLegalMoves(state, player) returns every legal move, including complete jump chains.
+147. applyMove(state, move) returns a NEW state and never mutates the old one.
+148. undoMove() and redoMove() operate on a history stack with exact state restoration.
+149. isGameOver(state) and getWinner(state) return structured results with a reason code.
+150. serialize(state) and deserialize(text) validate every field strictly.
+151. All engine functions are pure: no side effects, no DOM, no randomness without a seeded generator.
+152. Every move from the UI or the AI is revalidated by the engine before being applied.
+153. Move object schema: from, to, path[], captures[], promotes (boolean), notation (string).
+154. Generate standard notation automatically, for example 9-13, 22x18 and 22x15x8.
+155. Provide a fast position hash used for repetition detection and for the AI.
+156. The engine is deterministic: the same input always produces the same output.
+157. Use compact data structures (flat arrays or typed arrays) in performance-critical paths.
+158. Cache legal moves for the current position to avoid recomputation during one turn.
+159. Cloning a state is cheap and does not deep-copy the entire history.
+160. Provide getMovesFrom(state, square) for UI highlighting.
+161. The UI can select a multi-jump hop by hop; the engine tracks the partial chain safely.
+162. If two chains end on the same square, distinguish them by the captured set.
+163. A turn never ends while a mid-chain state is pending.
+164. noProgressCount resets on any capture or man move; king moves increase it.
+165. positionHistory resets after a capture because earlier positions cannot repeat.
+166. Define the initial position as a single named constant.
+167. Provide loadPosition(text) for puzzles and imports, with strict validation.
+168. Validation: at most 12 pieces per side, no men on their own promotion row, no overlapping pieces.
+169. Validation: pieces only on dark squares; unknown characters are rejected with a clear error.
+170. Reject any move from the wrong player, from an empty square or onto an occupied square.
+171. Provide a perft-style function that counts legal move sequences to a given depth for testing.
+172. Verify perft(1)=7, perft(2)=49, perft(3)=302, perft(4)=1469 and perft(5)=7361 from the initial position.
+173. Provide isMandatoryCapture(state, player) for the UI badge.
+174. Provide getPiecesCount(state) returning men and kings for each side.
+175. Provide getCapturedCount(state) derived from piece counts, not stored separately.
+176. Provide describeMove(move) returning a human-readable string for the screen-reader log.
+177. Provide an invariant checker: piece counts, dark squares only, no stray pieces, correct turn.
+178. Provide moveToNotation and notationToMove for history, replay and import.
+179. Provide opposite(player) and forwardDir(player) helpers; never hard-code directions inline.
+180. Provide inBounds(row, col) and use it everywhere instead of ad-hoc comparisons.
+181. Provide a small immutable Move factory so move objects always have the same shape.
+182. Reject moves whose path contains an illegal intermediate hop even if the endpoints look legal.
+183. Handle a king ending a chain on the square it started from only when the geometry allows it.
+184. Handle the vacated starting square becoming available during a chain for kings.
+185. Cap chain length to 12 jumps (the theoretical maximum) as a safety assertion.
+186. Provide a function that lists which pieces are able to capture, for the pulse highlight.
+187. Provide a function that lists which pieces are blocked, for the AI evaluation.
+188. Provide a function returning the set of squares attacked by each side, for the coach.
+189. Provide a function that returns "threatened pieces" (pieces that can be captured next turn).
+190. All engine functions have JSDoc comments with parameter and return types.
+191. Engine functions never throw on valid input; on invalid input they return an error object.
+192. Provide a deepFreeze in development mode to catch accidental mutation of states.
+193. Provide a state equality function used by the tests and by repetition detection.
+194. Provide a "fromDiagram(text)" helper that parses an ASCII board for tests and puzzles.
+195. Provide a "toDiagram(state)" helper that prints an ASCII board for debugging.
+196. Acceptance test: initial position has exactly 7 legal moves for Red.
+197. Acceptance test: a single capture is forced when available and non-captures are rejected.
+198. Acceptance test: a double jump and a triple jump are generated and applied correctly.
+199. Acceptance test: a branching jump produces two distinct legal moves.
+200. Acceptance test: ambiguous end squares are distinguished by the captured set.
+201. Acceptance test: promotion mid-jump ends the turn.
+202. Acceptance test: a king captures backward; a man cannot.
+203. Acceptance test: a blocked player loses; a player without pieces loses.
+204. Acceptance test: a wrong-turn move is rejected without changing the state.
+205. Acceptance test: 40-move rule triggers a draw exactly at the 40th quiet move.
+206. Acceptance test: threefold repetition triggers a draw on the third occurrence.
+207. Acceptance test: undo then redo returns the exact same state, including counters and history.
+208. Acceptance test: serialize then deserialize round-trips every state in a 200-move random game.
+209. Acceptance test: no state is ever mutated by getLegalMoves.
+210. Acceptance test: invariants hold after every move in 500 random games.
+211. Acceptance test: perft matches the known values 7, 49, 302, 1469 and 7361 for depths 1 to 5.
+212. Acceptance test: loadPosition rejects 13 pieces, off-board pieces and light-square pieces.
+213. Acceptance test: describeMove produces a non-empty string for every legal move in a sample game.
+## [F] PHASE 2 - ARTIFICIAL INTELLIGENCE
+214. Run the AI inside a Web Worker created from a Blob URL so the UI never freezes.
+215. If the Worker cannot start, fall back to the main thread using time-sliced chunks (setTimeout or MessageChannel).
+216. Provide five levels: Rookie (Easy), Club (Medium), Expert (Hard), Master (very hard) and a custom depth slider in Settings.
+217. Easy: random legal move, but always prefers a capture when one exists.
+218. Medium: minimax with alpha-beta pruning at depth 4.
+219. Hard: iterative deepening up to depth 8 inside a 1500 ms time budget.
+220. Master: iterative deepening up to depth 12 inside a 3000 ms time budget, with all Hard features enabled.
+221. Move ordering: captures first, then the previous iteration's best move, then killer moves, then history-heuristic score.
+222. Transposition table with Zobrist hashing, storing depth, score, bound type and best move.
+223. Cap the transposition table at about 2^18 entries with a simple replacement scheme and clear it between games.
+224. Quiescence search: never stop the search in the middle of a forced capture sequence.
+225. Aspiration windows around the previous iteration's score, with a re-search on failure.
+226. Principal variation search is optional; correctness of the result is mandatory.
+227. Late move reductions are optional and must never change tactical correctness in forced-capture positions.
+228. Extend the search by one ply when the side to move has exactly one legal move.
+229. Check the clock every 1024 nodes so the time limit is respected precisely.
+230. Return the best move found so far if time runs out; never return an incomplete iteration's result as final.
+231. Evaluation: material value (man = 100, king = 160).
+232. Evaluation: advancement bonus for men moving toward promotion, larger on the last two rows before promotion.
+233. Evaluation: center control bonus for the four central squares and a smaller one for the surrounding ring.
+234. Evaluation: back-row guard bonus for keeping the key defensive squares occupied in the opening and middlegame.
+235. Evaluation: mobility score (difference in the number of legal moves).
+236. Evaluation: penalty for trapped or immobile pieces.
+237. Evaluation: penalty for pieces on the edge that can be attacked without support.
+238. Evaluation: bonus for formations that defend each other diagonally (supported pieces).
+239. Evaluation: endgame bonus for driving the enemy king toward the double corner and for holding the main diagonal.
+240. Use a tapered evaluation whose weights change smoothly between opening, middlegame and endgame.
+241. Detect clearly drawn endgames (one king each, no progress) and return a draw score instead of searching deeply.
+242. Evaluation values are integers; never use floating point inside the search.
+243. Include a small hardcoded opening book of at least 12 standard openings, stored as move-notation sequences.
+244. The opening book is used by Hard and Master for the first 4 moves and falls back to search when out of book.
+245. Add controlled randomness: among moves within 8 centipawns of the best, pick randomly in the first 6 plies.
+246. The AI never repeats an identical opening line twice in a row in the same session.
+247. The AI handles forced captures and multi-jump chains correctly at every depth.
+248. The AI always returns a legal move and never returns null while legal moves exist.
+249. Add a random human-like delay of 400-700 ms before the computer's move is displayed.
+250. Show a "Computer thinking..." indicator only while the AI is actually calculating.
+251. Cancel any running search immediately on Undo, New Game, Restart, Resign, mode change or page unload.
+252. Worker protocol: every request carries an id, the position, level and a time budget; stale responses are ignored.
+253. Worker protocol: messages are plain serializable objects; never send functions or class instances.
+254. Worker protocol: the Worker replies with move, score, depth reached, nodes searched and elapsed time.
+255. Worker protocol: errors inside the Worker are caught and reported as a message, never as an uncaught crash.
+256. The AI log (debug overlay) records level, depth, nodes, nodes per second and the principal variation.
+257. Optional evaluation bar showing who is ahead, driven by the AI's score, toggled in Settings.
+258. Hint uses the Master-level search with a shorter budget and never changes the game state.
+259. Post-game analysis scans the finished game and labels the human's biggest mistakes as Inaccuracy, Mistake or Blunder.
+260. Analysis thresholds: Inaccuracy 40+, Mistake 80+, Blunder 150+ evaluation points lost versus the best move.
+261. Analysis runs in the Worker and is cancelable; the UI shows a progress bar.
+262. The AI avoids repetition when it is ahead and seeks repetition when it is behind.
+263. Apply a small contempt value so the AI does not accept draws too easily when it is ahead.
+264. In king-only endgames the AI makes steady progress and does not shuffle aimlessly.
+265. In the opening the AI prefers developing moves over edge moves.
+266. The AI never sacrifices material unless the search shows compensation within its depth.
+267. Level descriptions shown in the UI: Rookie (beginner-friendly), Club, Expert, Grandmaster, each with a one-line description.
+268. Difficulty can be changed in the middle of a game and takes effect on the next computer move.
+269. Provide a seeded random number generator so AI behaviour is reproducible in tests.
+270. Provide an AI-vs-AI benchmark function runBenchmark() returning wins, draws and average move time.
+271. Acceptance test: 200 AI-vs-AI self-play games finish with zero illegal moves and zero stalls.
+272. Acceptance test: Hard picks a move in under 2 seconds on a mid-range phone for every sampled position.
+273. Acceptance test: the AI never stalls on positions that contain only forced captures.
+274. Acceptance test: Hard beats Easy in at least 95 percent of 100 games.
+275. Acceptance test: Master scores at least 55 percent against Hard over 100 games, alternating colours.
+276. Acceptance test: cancelling a search never leaves a stale move applied to the game.
+277. Acceptance test: a Worker crash falls back gracefully and the game continues.
+278. Acceptance test: the transposition table never returns a move that is illegal in the current position.
+279. Acceptance test: Easy never makes an illegal move when only one legal move exists.
+280. Acceptance test: the opening book contains only legal lines for the initial position.
+281. Acceptance test: with a fixed seed, two identical AI games are move-for-move identical.
+## [G] PHASE 3 - VISUAL DESIGN
+282. Dark premium theme with a warm rich-wood board and cream and brown squares.
+283. Glossy pieces with an inner ring, soft drop shadow and a subtle highlight.
+284. Kings display a gold crown drawn with inline SVG.
+285. Show rank and file labels (a-h, 1-8) around the board, flipping correctly with the board.
+286. Header with logo, title, subtitle and a Sound toggle button.
+287. Side panels: Match Status, Mode and Difficulty, Controls and Move History.
+288. Match Status shows pieces left and pieces captured for both players.
+289. The active player's card has a clear glowing highlight.
+290. Use a consistent 8px spacing system, rounded corners and a clear typographic hierarchy.
+291. Use CSS custom properties for every colour so themes switch instantly.
+292. Include three board themes: Classic Wood, Midnight and Emerald.
+293. Every button has polished hover, focus-visible, pressed and disabled states.
+294. Piece styles: Classic (glossy), Flat and Ring, switchable in Settings.
+295. Draw the wood texture with CSS gradients only; no image files.
+296. Use one consistent inline-SVG icon set across the entire UI.
+297. The first paint is instant, with no layout shift while scripts initialise.
+298. Use a system font stack with sensible fallbacks, including fonts that render Urdu and Hindi correctly.
+299. Give the board a bevelled frame with an inner shadow for depth.
+300. Show a subtle highlight on the square under the pointer on desktop.
+301. A captured-pieces tray beside each player's card shows the pieces that player has taken.
+302. Use a consistent elevation scale for shadows across cards, dialogs and pieces.
+303. Dialogs use a dimmed backdrop with a gentle blur and a smooth open animation.
+304. Use non-blocking toast messages for short notices (saved, copied, invalid move).
+305. Follow the system dark or light preference by default, with a manual override in Settings.
+306. Provide a light theme variant that keeps the board readable and pieces clearly distinguishable.
+307. Primary action colour is amber/gold; danger actions use a restrained red; success uses green.
+308. Badge styles: neutral, warning and danger with consistent padding, radius and font size.
+309. Typography scale: 12, 14, 16, 20, 28 px with consistent line heights.
+310. Numerals in clocks and counters use tabular figures so the layout does not jitter.
+311. The move history uses a compact two-column table (Red move, Black move) with alternating row shading.
+312. The current move in the history is highlighted, and past moves are clickable.
+313. Disabled controls use reduced contrast but remain readable and obviously inactive.
+314. Add a subtle vignette and background gradient to the page without hurting performance.
+315. The logo is an SVG crown inside a red disc, matching the king crown style.
+316. Use smooth, consistent border radii: 6px for chips, 10px for buttons, 14px for cards, 18px for dialogs.
+317. All spacing and sizing scale with a root font size so zoom and text scaling work well.
+318. Show the player names, if provided, above and below the board aligned to each side.
+319. When the board is flipped, the player cards swap sides so each card stays near its own pieces.
+320. Show a small coordinate legend toggle in Settings to hide the rank and file labels.
+321. Piece colours: Red is a rich crimson with a lighter ring; Black is charcoal with a metallic ring.
+322. Selected piece: a gold ring and a slight lift (scale and shadow).
+323. Legal target squares: soft dots for quiet moves, a ring for capture landing squares.
+324. Last-move squares: a translucent amber overlay on both the origin and the destination.
+325. Mandatory-capture pieces: a pulsing red outline.
+326. Threat highlight (Coach mode): a thin orange outline on pieces that can be captured.
+327. Hint arrow: a smooth, animated, semi-transparent arrow with a rounded head.
+328. Game-over board state: the board dims slightly and the winning pieces glow softly.
+329. Use CSS containment (contain: layout paint) on the board to keep repaints cheap.
+330. Use will-change sparingly and remove it after animations finish.
+331. Avoid heavy box-shadow and filter stacking on every piece; use a lightweight shadow on piece elements.
+332. The board is drawn with a CSS grid of 64 cells; pieces are absolutely positioned layers above the cells.
+333. Cells are created once; only pieces are created, moved and removed during play.
+334. All visual constants (colours, sizes, radii) live in CSS variables defined in one place.
+335. Provide a print stylesheet that prints only the board position and the move list.
+336. Provide an "Appearance" preview in Settings that updates live as the theme or piece style changes.
+337. Maintain strong visual contrast between Red and Black pieces in every theme, including for colour-blind users.
+338. Use subtle noise-free gradients to avoid banding on low-quality displays.
+339. Keep every colour pair above a 4.5:1 contrast ratio for text and 3:1 for large text and UI components.
+340. The layout never shows a horizontal scrollbar; the vertical layout scrolls naturally on small screens.
+341. The page is visually balanced on ultra-wide screens by capping the content width at about 1200 px.
+342. Provide high-quality focus rings that are visible in every theme.
+343. Provide hover tooltips (title attributes or custom tooltips) for all icon-only buttons.
+344. Use consistent iconography: undo, redo, hint, flip, draw, resign, settings, sound, help, replay, export, import.
+345. Use Unicode crown or SVG for kings; never rely on emoji fonts that may be missing.
+346. Title text in the header never wraps awkwardly; it truncates with an ellipsis on very small screens.
+347. The design must remain attractive with zero images and zero external fonts.
+## [H] PHASE 4 - INTERACTION AND ANIMATION
+348. Tap or click a piece to select it, highlight it and show its legal targets.
+349. Pieces that must capture pulse gently when a capture is mandatory.
+350. Tap a highlighted square to move; tap elsewhere or press Esc to deselect.
+351. Pieces slide smoothly between squares using CSS transforms.
+352. Multi-jump chains animate hop by hop and never teleport.
+353. Captured pieces fade and shrink out with a short animation, timed with the jump.
+354. Promotion plays a crown animation with a small sparkle effect.
+355. Highlight the last move (origin and destination squares).
+356. The Hint button draws an animated arrow from the source square to the destination square.
+357. Animation speed setting: Slow, Normal, Fast and Off.
+358. Respect prefers-reduced-motion by shortening or disabling animations automatically.
+359. Block all board input while an animation or an AI move is in progress.
+360. Tap-to-move is mandatory and must be perfect on touch; drag-and-drop is optional.
+361. If drag-and-drop is implemented, it must never conflict with tap-to-move or page scrolling.
+362. Premoves are disabled so the player can never move out of turn.
+363. Provide light haptic feedback with navigator.vibrate where supported, guarded by a feature check.
+364. An invalid tap gives a short shake and an error sound; never fail silently.
+365. Hovering over a destination previews the full capture path on desktop.
+366. For multi-jump, the player selects each hop in turn; allow cancel and restart of the selection.
+367. Use unified pointer events so mouse, touch and pen behave identically.
+368. Prevent ghost clicks and the double-firing of touch and click events.
+369. Debounce rapid taps so a double tap never produces two moves.
+370. Animate only transform and opacity to keep the frame rate smooth.
+371. Use an animation queue so visuals never desync from the game state.
+372. Skip animations instantly on Undo, history preview or when the tab is hidden.
+373. If the user interrupts an animation (for example presses New Game), finish or cancel it cleanly.
+374. After an animation completes, the rendered board is re-synchronised with the state as a safety net.
+375. If a mismatch between the rendered board and the state is detected, the renderer repairs it silently and logs it.
+376. Clicking the already selected piece deselects it.
+377. Clicking a different own piece switches the selection, unless a multi-jump is mid-chain.
+378. During a mid-chain multi-jump, only the moving piece is selectable and Esc offers to undo the partial chain.
+379. Keyboard: arrow keys move a visible cursor over the board; Enter or Space selects and moves.
+380. Keyboard: Esc cancels; Tab moves through controls in a logical order.
+381. Touch: long-press shows the square name and piece info tooltip.
+382. Touch: tap targets are at least 44 by 44 px even on the smallest board size.
+383. Provide visual and audio feedback for every successful action within 100 ms.
+384. Provide a smooth transition when the board is flipped (a rotate or fade) and keep pieces upright.
+385. Provide a subtle idle animation (a gentle glow on the Hint button) after 20 seconds of inactivity, disabled in reduced-motion.
+386. Make sure animations never run when the page is hidden; resume without jumping when visible again.
+387. The sparkle and confetti effects are lightweight (CSS or small canvas) and limited to 60 particles.
+388. Confetti never blocks input and clears itself after 3 seconds.
+389. Animations use easing curves consistently (ease-out for movement, ease-in for exits).
+390. Durations by speed: Slow 400 ms, Normal 250 ms, Fast 120 ms per hop, Off 0 ms.
+391. Animation code never uses setInterval for movement; use CSS transitions or requestAnimationFrame.
+392. The animation queue is cleared on reset so stale callbacks never fire into a new game.
+393. Piece DOM nodes are reused where possible to avoid flicker.
+394. Prevent text selection, image dragging and the long-press context menu on the board.
+395. Prevent double-tap zoom on the board with touch-action: manipulation.
+396. Prevent the page from scrolling while dragging or interacting with the board on touch devices.
+397. When a dialog is open, board input is disabled and the board is inert for assistive technology.
+398. Scroll the move history to the latest move smoothly without stealing page scroll.
+399. Gamepad support is not required.
+400. All interactions are undo-safe: no state change can happen without a corresponding history entry.
+401. Provide a visible "selected piece" status text for screen readers and a polite live-region update.
+## [I] STATUS BADGES AND TURN INDICATOR (COMMON BUG - FIX IT)
+402. "Computer thinking..." is visible ONLY while the AI is actually calculating, and hidden otherwise.
+403. "Capture required!" is visible ONLY when the current player has a mandatory capture.
+404. "No-progress n/40" is always visible but styled subtly.
+405. The turn indicator ("Red's Turn" / "Black's Turn") is always accurate and instant.
+406. In 2 Players mode the Difficulty selector is fully disabled and visibly dimmed.
+407. In Vs Computer mode, when it is the computer's turn, the turn indicator reads "Computer's Turn".
+408. When the game is over, the turn indicator shows the result instead of a turn.
+409. All badges announce changes through the polite live region exactly once per change.
+410. Badges never overlap or wrap awkwardly on small screens; they wrap onto a second line gracefully.
+411. Badge visibility is a pure function of state, covered by unit tests in runSelfTests().
+412. A badge for "Check the clock" appears only when a clock is enabled and under 30 seconds remain.
+413. A badge for "Draw offered" appears only while a draw offer is pending.
+414. A badge for "Previewing move n" appears only while previewing a past position.
+415. A badge for "Training" appears only in Training mode.
+416. Badges use icon plus text, never colour alone.
+417. Provide a single function renderBadges(state, ui) that is the only code allowed to show or hide badges.
+418. Test: new game in Vs Computer mode with Red to move shows no badge except No-progress.
+419. Test: new game in 2 Players mode shows no badge except No-progress, and Difficulty is disabled.
+420. Test: a position with a capture available shows "Capture required!" and nothing else extra.
+421. Test: during an AI search "Computer thinking..." shows, and disappears when the move is applied.
+## [J] PHASE 5 - CONTROLS AND GAME FLOW
+422. New Game opens a dialog to choose mode, side, difficulty and clock, with sensible defaults preselected.
+423. Restart restarts the same configuration after a confirmation dialog.
+424. Undo is unlimited; in Vs Computer mode it undoes both the computer's and the human's last moves.
+425. Undo restores the board, captured counts, history, clocks, no-progress counter and badges exactly.
+426. Redo re-applies undone moves until a new move is played, which clears the redo stack.
+427. Hint highlights the best move from the AI evaluation for the current player and costs nothing unless a hint limit is set.
+428. Offer Draw: the computer accepts only if its evaluation is not clearly better; the response is shown in a toast.
+429. Resign asks for confirmation, then ends the game with the correct winner and reason.
+430. Flip Board rotates the board view 180 degrees with a smooth transition; labels and cards follow.
+431. Auto-flip option for 2 Players mode so the board always faces the player to move.
+432. Game-over dialog: winner, reason, total moves, duration, and Rematch and New Game buttons.
+433. A gentle confetti effect for a win; a calm, respectful tone for a loss or a draw.
+434. Move history in standard notation, for example 9-13 and 22x18.
+435. Clicking a move in the history previews that position without changing the live game.
+436. A "Return to live game" button appears while previewing a past position.
+437. While previewing, all move-making controls are disabled and a badge explains why.
+438. Replay: after a game ends, auto-play the whole game with Play, Pause, Step and Speed controls.
+439. Keyboard shortcuts: U undo, R redo, H hint, N new game, F flip, M mute, S settings, ? help.
+440. Every destructive action (restart, resign, new game mid-game, import over a live game) asks for confirmation.
+441. Optional hint limit (for example 3 per game) in a Challenge setting; the remaining hints are shown on the Hint button.
+442. In 2 Players mode, a takeback request needs the other player's confirmation via an in-page dialog.
+443. Show the move count and elapsed game time during play.
+444. Pause overlay for clocked games hides the board so nobody can think for free.
+445. Rematch swaps the sides automatically.
+446. A "Copy result" button copies a short shareable summary of the finished game as plain text.
+447. When a threefold repetition is possible, offer the player a "Claim draw" button.
+448. When the 40-move limit is reached, end the game automatically as a draw with a clear message.
+449. When the human has only one legal move, optionally auto-play it after 600 ms (Setting: "Auto-play forced moves", default off).
+450. Provide "Take back to last decision" which jumps Undo to the last position with more than one legal move.
+451. Provide a "Resume" button after closing a dialog while a game is in progress.
+452. Never lose a game in progress by accident: accidental refresh shows the browser's native unload warning.
+453. Disable Restart and Undo during the AI's move and re-enable them after, unless the user cancels the AI first.
+454. A Cancel-thinking control lets the user stop the AI and take over, which pauses the computer until the next turn.
+455. The New Game dialog remembers the last chosen options for the session.
+456. The Rematch button keeps the same difficulty and clock settings.
+457. When changing mode mid-game, ask for confirmation because the game will restart.
+458. The game-over dialog offers "Analyze game" which opens the post-game analysis view.
+459. The game-over dialog offers "Export game" which copies the serialized game text.
+460. The game-over dialog is dismissible and the board stays visible behind it afterwards.
+461. After dismissing the game-over dialog the controls offer New Game and Replay prominently.
+462. The result text distinguishes: win by capture, win by blockade, win on time, win by resignation, draw by agreement, draw by repetition, draw by 40-move rule.
+463. Clocks, if enabled, start after Red's first move and stop when the game ends.
+464. The first move of the game is not timed against the clock to avoid unfair starts.
+465. Provide "Pause game" for 2 Players clock games, limited to 3 pauses of 60 seconds each.
+466. All control buttons have both an icon and a text label on desktop; icon with tooltip on very small screens.
+467. The control area never reflows while the AI is thinking.
+468. Provide a "Quick settings" popover with sound, theme and speed for fast access during a game.
+469. Provide a visible keyboard shortcuts cheat sheet in the Help dialog.
+470. Provide a "Resume previous settings" action in the New Game dialog.
+471. Provide an Escape key behaviour: close the top-most dialog first, otherwise deselect.
+472. Provide predictable focus handling: after a move, focus stays on the board cursor.
+473. Controls log every action to the UI event log for debugging.
+474. Test: Undo in Vs Computer mode after a capture exchange restores the position before the human's move exactly.
+475. Test: Redo after Undo reapplies both moves, and a new move clears Redo.
+476. Test: Offer Draw is rejected by the AI when it is clearly winning and accepted when it is clearly losing.
+477. Test: Resign ends the game with the correct winner in both colours.
+478. Test: previewing history never changes the live state or clocks.
+479. Test: Rematch swaps colours and resets all counters.
+480. Test: replay reproduces the exact sequence of positions of the finished game.
+481. Test: threefold repetition offers Claim draw exactly at the third occurrence.
+482. Test: the 40-move draw ends the game and shows the correct reason.
+483. Test: Cancel-thinking stops the AI within 100 ms and the game remains consistent.
+484. Test: Auto-play forced moves plays only when exactly one legal move exists.
+485. Test: Pause is limited to the allowed number and duration.
+486. Test: confirmation dialogs never leave the game in a half-reset state when cancelled.
+487. Test: keyboard shortcuts are ignored while typing in text inputs or when dialogs are open.
+488. Test: takeback requests in 2 Players mode require acceptance and are otherwise rejected.
+## [K] PHASE 6 - GAME MODES AND SETTINGS
+489. Modes: Vs Computer, 2 Players (local), Training, and Watch (AI vs AI).
+490. In Vs Computer mode the player chooses Red or Black; choosing Black means the computer moves first.
+491. Optional clock: Off, 3, 5 or 10 minutes per side, with a clear countdown for both players.
+492. A timeout ends the game as a loss for the player who ran out of time.
+493. Pause the clock while the game is over, during dialogs and while previewing history.
+494. Optional increment of +2 seconds per move (Fischer style), selectable in the New Game dialog.
+495. Low-time warning at 30 seconds with a visual pulse and a sound alert.
+496. Settings dialog: sound, volume, animation speed, board theme, piece style and language.
+497. Settings dialog: show legal moves, auto-flip, high-contrast mode, evaluation bar, coordinates, coach mode.
+498. Sound uses the Web Audio API only, with synthesised tones for move, capture, king, win, lose and error.
+499. A global mute toggle is always visible and instantly silences everything.
+500. Session statistics in memory: wins, losses and draws by mode and difficulty.
+501. A simple Elo-style session rating that changes after each Vs Computer game, starting at 1200.
+502. Export game: copy a serialized text of the game to the clipboard, with a fallback text box if clipboard access fails.
+503. Import game: paste the text to resume exactly where the game stopped.
+504. Invalid import text shows a friendly error and never breaks the game.
+505. Language changes update every label instantly without restarting the game.
+506. Optional handicap mode: the stronger side starts without one chosen piece, selectable in the New Game dialog.
+507. Rule variants are driven by a single CONFIG object: American (default) and an optional Casual variant.
+508. Switching variants changes engine rules via configuration, not scattered branches.
+509. In the standard variant mandatory capture cannot be turned off; in Casual it can.
+510. Optional player name entry shown in the match status cards and the history header.
+511. Settings persist for the whole session and apply to new games.
+512. Provide a "Reset to defaults" button in Settings with confirmation.
+513. Daily challenge: pick a puzzle deterministically from the current date with a local date function.
+514. Watch mode: AI vs AI with speed control, pause and a level selector for each side.
+515. Settings dialog is organised into tabs: Gameplay, Appearance, Sound, Accessibility, Language.
+516. Each setting has a short description line below it in plain language.
+517. Changing a setting takes effect immediately and never requires a page reload.
+518. Settings never affect game rules mid-game unless the variant is changed, which requires a restart.
+519. Volume slider ranges from 0 to 100 with live feedback tones.
+520. Sound effects have distinct pitches: move (low tick), capture (sharp click), king (rising chime), win (arpeggio), lose (falling tone), error (buzz).
+521. Audio context starts only after the first user gesture to satisfy browser autoplay rules.
+522. Audio failures are ignored silently and the Sound button shows its true state.
+523. The language selector shows each language name in its own script (English, اردو, हिन्दी).
+524. Switching to Urdu flips layout direction for panels and dialogs but not the board.
+525. Numbers in Urdu and Hindi UI remain Western digits for clarity unless a setting says otherwise.
+526. Provide a "Show hints on mistakes" toggle for Coach mode.
+527. Provide a "Confirm every move" toggle for accessibility and for children, default off.
+528. Provide a "Large pieces" toggle that increases piece size within squares.
+529. Provide a "Show move numbers on squares" toggle that overlays standard square numbers 1-32.
+530. Provide a "Sticky selection" toggle to keep the selected piece highlighted until deselected.
+531. Provide a "Highlight threats" toggle to outline pieces that can be captured.
+532. Provide a time display format option: mm:ss or h:mm:ss.
+533. Provide a "Dim the board while the AI thinks" toggle, default off.
+534. Provide a "Reduce effects" toggle that disables confetti, sparkle and glow.
+535. Provide an "Export settings" and "Import settings" text option for the session.
+536. Statistics dialog shows a small bar chart (inline SVG) of results by difficulty.
+537. Statistics dialog shows the longest win streak and the current streak.
+538. The Elo-style rating uses K=24 and expected score based on a fixed rating per difficulty (800, 1200, 1600, 2000).
+539. Statistics reset only when the user presses Reset statistics and confirms.
+540. A "Games played this session" counter is shown in the header menu.
+541. Provide a Share-text button that creates a short, plain-text summary of the session.
+542. Provide a "Compare to previous game" line in the game-over dialog (moves, time and result).
+543. Test: switching the language updates all visible strings, including dynamic ones, with no missing keys.
+544. Test: the Casual variant allows a non-capturing move when a capture exists, and the standard variant forbids it.
+545. Test: the clock increments correctly and a timeout produces the correct result.
+546. Test: the Elo-style rating changes in the right direction after wins and losses.
+547. Test: import of a valid exported game restores the identical position, clocks and history.
+548. Test: import of garbage text shows an error and leaves the current game untouched.
+549. Test: Watch mode plays complete games without illegal moves at all speeds.
+550. Test: sound toggle state, label and actual audio output remain consistent.
+## [L] PHASE 7 - TRAINING AND LEARNING
+551. Include at least 15 tactical puzzles in the form "Red to move and win material".
+552. Each puzzle has a fixed starting position, a title, a difficulty tag and a short objective.
+553. Each puzzle has Hint, Retry, Show Solution and Next Puzzle buttons.
+554. Show clear feedback for a correct solution and for a wrong move, with a gentle encouraging tone.
+555. A "How to Play" dialog explains mandatory capture, multi-jump, kings and draws with small diagrams.
+556. An interactive first-launch tutorial with 6 short steps that can be skipped and replayed from Help.
+557. Track puzzle progress (solved or unsolved) in memory with a visible progress indicator.
+558. Tag each puzzle as Beginner, Intermediate or Advanced and let the user filter by tag.
+559. Validate puzzle solutions by the first move and the forced reply sequence, not just the final position.
+560. After solving a puzzle, show a one-line explanation of why the solution works.
+561. Coach mode warns before a move that loses material and offers to take it back.
+562. Coach mode explains in one short sentence why a move is weak.
+563. Glossary tooltips for terms such as king, jump, tempo, opposition, exchange and double corner.
+564. Endgame trainer with standard positions such as two kings versus one king, with goal and tips.
+565. Include a "Capture practice" drill where the player must find every capture in a given position.
+566. Include a "Spot the blunder" drill where the player picks the losing move among three candidates.
+567. Include a "Promotion race" mini-exercise with a clear goal and move limit.
+568. Include a "Mandatory capture quiz" with positions where only one capturing move is legal.
+569. Include a "Multi-jump maze" exercise with positions that need a 3-jump chain.
+570. Include a rules quiz of 10 questions with instant feedback and a score, built with plain DOM elements.
+571. Show a progress bar and a streak counter for training activities.
+572. Provide a "Daily puzzle" that is the same for all players on the same date.
+573. Puzzles are stored as compact diagram strings plus solution lines in notation.
+574. All puzzle positions must pass loadPosition validation at startup; invalid puzzles are skipped and logged.
+575. All puzzle solutions must be verified by the engine at startup in debug mode.
+576. Hints reveal progressively: first the piece, then the destination.
+577. After three failed attempts offer Show Solution automatically.
+578. The Show Solution button plays the solution with animation and explanation text.
+579. Training mode never affects statistics or the rating.
+580. The training UI shows a short objective bar above the board and hides the clock.
+581. In Training mode the computer's replies are scripted by the puzzle data, not by the AI.
+582. Provide a lesson list: Basics, Captures, Kings, Tactics, Endgames, Strategy, each with 3-5 short lessons.
+583. Lessons use simple language suitable for ages 10 and up and are translated into all UI languages.
+584. Lessons include annotated diagrams drawn with the same board renderer in read-only mode.
+585. Read-only boards display arrows and highlighted squares defined in the lesson data.
+586. Lessons can be completed or skipped and mark progress in memory only.
+587. Include a glossary dialog accessible from Help with at least 20 terms and short definitions.
+588. Include a "Common mistakes" lesson highlighting forced capture oversights and edge pieces.
+589. Include an "Openings" lesson showing the first moves of the book openings with names.
+590. Include "Strategy tips" with 10 short, accurate tips for beginners.
+591. Include an "Endgame basics" lesson explaining opposition and the double corner in simple terms.
+592. Include a "Notation guide" lesson explaining 22x18 style notation and how to read the history.
+593. Include a "Tournament rules" lesson explaining the touch-move and draw conventions briefly, marked as optional reading.
+594. Provide a "Practice vs weakened AI" mode that plays randomly in a controlled way to let learners practise conversions.
+595. Provide a "Beat the clock" puzzle mode with 60 seconds to solve as many puzzles as possible.
+596. Beat the clock never uses the main game clock or settings.
+597. Provide a "Puzzle rush" score for the session in memory only.
+598. Puzzle UI has Next and Previous navigation and a jump-to-number control.
+599. Provide a gentle failure animation (a soft shake) and a success animation (a green pulse) in puzzles.
+600. Puzzle text and lessons never include external links or images.
+601. Each puzzle has a unique id used for daily selection, progress and logs.
+602. Test: every puzzle loads, validates and has at least one winning solution verified by the engine.
+603. Test: Retry restores the original puzzle position exactly.
+604. Test: Hint levels reveal progressively and never auto-play the solution.
+605. Test: the daily puzzle selection is deterministic for a given date.
+606. Test: lesson diagrams render with the same code as the game board in read-only mode.
+607. Test: the rules quiz scores correctly and shows explanations for wrong answers.
+608. Test: the tutorial can be skipped, replayed and never blocks the game.
+## [M] PHASE 8 - RESPONSIVE LAYOUT AND ACCESSIBILITY
+609. The layout works from 320 px width up to large desktop screens.
+610. On mobile the side panels move below the board and the board fills the available width.
+611. Size the board with min(100vw, 100vh)-based rules or aspect-ratio so squares stay perfect.
+612. All tap targets are at least 44 by 44 px; no horizontal scrolling anywhere.
+613. Prevent accidental double-tap zoom, text selection and long-press menus on the board.
+614. Full keyboard control: arrow keys move the cursor, Enter or Space selects and moves.
+615. ARIA labels for squares, pieces, buttons and dialogs, with a clearly visible focus ring.
+616. High-contrast mode with a colour-blind-safe palette and different piece shapes per player.
+617. All text meets WCAG AA contrast ratios in every theme.
+618. A screen-reader live region announces every move, capture, promotion and result.
+619. A compact side-by-side layout for phones in landscape orientation.
+620. Respect safe-area insets on notched devices using env(safe-area-inset-*).
+621. Support browser text scaling up to 200 percent without breaking the layout.
+622. Dialogs trap focus, restore focus to the opener when closed, and close with Esc.
+623. Keyboard and layout behaviour adapt correctly in RTL languages.
+624. Never rely on colour alone to convey information; use icons, text or patterns as well.
+625. The board has role="grid" with row and gridcell roles, and each square has an accessible name like "e3, Red king".
+626. Pieces expose their type, colour and square in text for screen readers.
+627. Moves are announced in plain language, for example "Red moves from c3 to d4" and "Red captures e5, lands on g7".
+628. Turn changes are announced politely, and urgent messages (time, game over) assertively.
+629. Provide a "Skip to board" link as the first focusable element.
+630. Provide visible labels for all form controls and fieldsets for grouped options.
+631. Dialogs use the native dialog element where supported with a polyfill-free fallback using div and aria-modal.
+632. Provide accessible names for all icon-only buttons using aria-label.
+633. Never use title attributes as the only accessible name.
+634. Use rem-based sizes and avoid fixed pixel heights for text containers.
+635. Ensure the minimum supported viewport (320 px) shows all controls without overlap.
+636. Ensure the maximum zoom (400 percent on desktop) still lets the user play with scrolling allowed.
+637. Provide a user-selectable board size slider in Settings between 70 and 100 percent of the available space.
+638. Provide a one-handed mobile layout option that places the main controls at the bottom.
+639. Provide a "Left-handed layout" option that mirrors the control placement on mobile.
+640. Provide a reduced-clutter "Focus mode" that hides side panels and shows only board, turn and essential buttons.
+641. Provide a setting to increase the contrast of selection and highlight rings.
+642. Provide a setting to increase animation durations for users who need more time to follow moves.
+643. Provide a setting to show text labels on all icon buttons.
+644. Ensure focus order follows visual order in both LTR and RTL layouts.
+645. Ensure interactive elements are real buttons or links, not clickable divs, unless fully equipped with roles and keyboard handlers.
+646. Ensure all form inputs have autocomplete off where irrelevant and appropriate input types.
+647. Ensure the page language attribute updates with the UI language (en, ur, hi) and dir updates for Urdu.
+648. Ensure content remains readable when custom colours or forced-colours mode are used by the OS.
+649. Support forced-colors media query with system colours for outlines and borders.
+650. Do not trap keyboard users in the board; Tab always leaves the board to the next control.
+651. Provide a visible keyboard hint line below the board when the board has keyboard focus.
+652. Ensure toasts are announced and remain on screen at least 4 seconds, with a close button.
+653. Ensure error messages are associated with their inputs via aria-describedby.
+654. Ensure timers do not cause repeated screen-reader announcements; announce only at 60, 30, 10 and 5 seconds.
+655. Ensure the confetti and sparkles are decorative and hidden from assistive technology.
+656. Test: keyboard-only play of a complete game is possible, including promotion and game over.
+657. Test: the layout has no overlap or horizontal scroll at 320, 360, 414, 768, 1024 and 1440 px widths.
+658. Test: screen-reader live announcements are generated for moves, captures, promotions and results.
+659. Test: focus is trapped inside open dialogs and restored on close.
+660. Test: forced-colors and high-contrast modes keep the board and pieces distinguishable.
+661. Test: RTL layout flips panels but leaves the board and square labels unflipped.
+662. Test: text scaling at 200 percent keeps all controls reachable and readable.
+## [N] PHASE 9 - LANGUAGES AND TEXT
+663. Keep every user-visible string in one translation table keyed by id with entries for en, ur and hi.
+664. Never concatenate translated fragments to form sentences; use full sentence templates with named placeholders.
+665. Provide a t(key, params) function that falls back to English and logs missing keys in debug mode.
+666. Urdu text uses a font stack that renders Nastaliq or Naskh correctly with fallbacks, and a slightly larger line height.
+667. Hindi text uses a Devanagari-capable font stack with correct line height and no clipped matras.
+668. Translate all buttons, labels, tooltips, dialogs, toasts, lessons, puzzle titles, errors and screen-reader announcements.
+669. The Urdu translation uses natural, simple Urdu, not literal word-for-word English.
+670. The Hindi translation uses natural, simple Hindi, not literal word-for-word English.
+671. Use the terms "Red" and "Black" translated consistently (for example lal/kaala style words) and defined once in the table.
+672. Dates, times and numbers are formatted with Intl APIs where available, with safe fallbacks.
+673. Pluralisation uses small helper functions per language rather than naive appending of "s".
+674. When the language changes, re-render all dynamic text, including the move history headers and badges.
+675. Move notation (9-13, 22x18) remains in Latin digits and symbols in every language.
+676. Algebraic labels (a-h, 1-8) remain unchanged in every language.
+677. The html element's lang and dir attributes are updated on language change.
+678. In RTL, icon directions (arrows, chevrons) are mirrored where meaning depends on direction, but not on the board.
+679. Keep UI text short; translated strings must fit in buttons without truncation at 320 px width.
+680. Provide a text-length stress test that temporarily doubles every string to check for layout breakage in debug mode.
+681. Do not embed text in SVG paths; use real text elements so it can be translated and read by assistive technology.
+682. Use sentence case for UI text in English and avoid ALL CAPS except for tiny section labels.
+683. Provide a Language dialog on first launch that defaults to the browser language when supported, otherwise English.
+684. Detect the browser language using navigator.language with a safe fallback and no network use.
+685. Never auto-switch the language mid-session without the user's action.
+686. Include translator comments in the table for ambiguous terms such as "draw", "king" and "jump".
+687. Include a "Credits and licence" text that states the game is original code and uses no third-party assets.
+688. Include the rules summary text in all three languages, covering mandatory capture, multi-jump and promotion.
+689. Include the keyboard shortcuts text in all three languages.
+690. Include the tutorial and lesson text in all three languages.
+691. Include accessibility announcements in all three languages with natural phrasing.
+692. Validate at startup that all three languages have identical key sets and log any mismatch in debug mode.
+693. Test: switching among en, ur and hi leaves no untranslated visible string.
+## [O] PHASE 10 - AUDIO AND HAPTICS
+694. Use the Web Audio API with a single shared AudioContext created lazily on the first user gesture.
+695. Synthesise all sounds with oscillators and gain envelopes; do not embed audio files.
+696. Move sound: a short soft wooden tick of about 60 ms.
+697. Capture sound: a sharper double tick with a slightly lower pitch.
+698. Multi-jump: a rising sequence of capture ticks, one per hop, in sync with the animation.
+699. King sound: a short rising two-note chime of about 300 ms.
+700. Win sound: a bright three-note arpeggio. Lose sound: a gentle falling two-note tone. Draw sound: a neutral single tone.
+701. Error sound: a short low buzz of about 120 ms.
+702. Low-time warning: a quiet repeated tick every second during the final 10 seconds.
+703. All sounds respect the volume slider and the global mute toggle.
+704. Apply a master gain with a gentle compressor to avoid clipping when sounds overlap.
+705. Limit simultaneous voices to 8 and drop the oldest if exceeded.
+706. Never start audio when the page is hidden, and suspend the context when the page is hidden.
+707. Resume the AudioContext on user gestures if it was suspended by the browser.
+708. If the Web Audio API is not available, hide or disable the volume control and keep the game fully playable.
+709. Sound state (muted or not) is reflected in the header button label and icon at all times.
+710. Haptics use navigator.vibrate with short patterns: move 10 ms, capture 20 ms, king 30-60-30 ms, error 40 ms.
+711. Haptics are disabled in reduced-effects mode and when vibrate is unavailable.
+712. Provide a "Test sound" button in Settings that plays the move and capture sounds once.
+713. Sound effects never delay or block game logic or animations.
+714. Audio scheduling uses AudioContext time, not setTimeout, for precision.
+715. Avoid audible clicks by ramping gain to zero at the end of each tone.
+716. Keep all audio code in one module with a tiny interface: playMove, playCapture, playKing, playWin, playLose, playError.
+717. Test: muting prevents any oscillator from starting and unmuting restores sound.
+718. Test: rapid sequences of moves do not create more than 8 simultaneous voices.
+## [P] PHASE 11 - PERFORMANCE, ROBUSTNESS AND SECURITY
+719. Update the DOM minimally on each move; never rebuild the whole board on every move.
+720. Limit the history stack to a safe size (for example 1000 entries) and drop the oldest if exceeded.
+721. Clear all timers, animation frames and pending callbacks when a game is reset.
+722. Terminate the Worker cleanly on page unload and recreate it when needed.
+723. Pause the clock and the AI automatically when the tab becomes hidden, and resume correctly when visible.
+724. Handle window resize without re-rendering game state, only re-measuring layout.
+725. Install a global error handler (window.onerror and unhandledrejection) that shows a friendly message and keeps the game alive.
+726. Sanitise imported text; never insert user-provided strings using innerHTML.
+727. Use textContent for all dynamic text; use innerHTML only for static templates created by the code.
+728. Never use eval, new Function or inline string event handlers.
+729. Keep the page compatible with a strict Content Security Policy (no remote resources, no inline event handlers); if inline script is required, document it.
+730. Make initialisation idempotent: calling init twice never duplicates listeners or elements.
+731. No frame during animations should take longer than about 16 ms on a mid-range phone.
+732. Measure and log the time of every AI move and every render in debug mode.
+733. Avoid layout thrashing: batch DOM reads before writes.
+734. Use event delegation for board interactions rather than one listener per square.
+735. Use passive event listeners for scroll and touch events where possible.
+736. Use requestAnimationFrame for visual updates and avoid timers for animation.
+737. Use a single requestAnimationFrame loop for the clock display and stop it when no clock is active.
+738. Throttle high-frequency updates such as resize and pointer-move to once per frame.
+739. Release references to old states, DOM nodes and Worker messages to prevent memory leaks.
+740. Memory usage must remain stable over 1000 consecutive moves in Watch mode.
+741. Handle low-memory conditions gracefully by lowering the transposition table size.
+742. Detect low-end devices (hardwareConcurrency, deviceMemory when available) and reduce AI limits accordingly.
+743. Provide a visible "Low power mode" setting that reduces animations, confetti and AI depth.
+744. Wrap risky operations (clipboard, vibration, audio, Worker creation) in try/catch with fallbacks.
+745. Use feature detection, not user-agent sniffing, for every optional API.
+746. Never block the main thread for more than 50 ms in a single task during normal play.
+747. Validate every message received from the Worker and ignore malformed messages.
+748. Validate every value read from the DOM controls before using it as a setting.
+749. Clamp numeric settings (volume, size, depth) to safe ranges on every read.
+750. Guard against re-entrancy: while a move is being applied, ignore further move requests.
+751. Guard against race conditions between the AI result, Undo and New Game using request ids.
+752. Use a finite state machine for the game flow: idle, selecting, animating, aiThinking, previewing, gameOver, dialog.
+753. Transitions between states are explicit; invalid transitions are logged and ignored.
+754. Disable text input on the board and prevent accidental form submission by never using form elements for controls.
+755. Never expose internal objects on window except a single namespaced debug handle (window.CheckersDebug) available only when debug is on.
+756. Debug mode is off by default and is enabled only via Ctrl+Shift+D or the URL hash #debug.
+757. In production mode, console output is limited to genuine errors; no noisy logging.
+758. All errors caught are recorded in the in-memory diagnostic log displayed by the Report a problem dialog.
+759. The diagnostic text never includes personal data and contains only game state, settings and error messages.
+760. Guard clipboard operations with user-gesture checks and provide a manual-select fallback text area.
+761. Handle a missing or blocked Blob URL Worker by using the inline fallback AI path.
+762. Test: opening and closing the page's dialogs 200 times does not increase the number of event listeners.
+763. Test: 1000 Watch-mode moves keep memory usage stable and the frame rate smooth.
+764. Test: forcing the Worker to throw an error results in a toast and a working fallback, not a frozen game.
+765. Test: importing a 1 MB random string fails safely in under 100 ms and leaves the game unchanged.
+## [Q] PHASE 12 - CODE ARCHITECTURE AND QUALITY
+766. Use strict layering: engine (pure) -> state store -> renderer -> input handlers -> UI shell.
+767. Maintain one single source of truth for game state; the renderer only draws that state.
+768. The state store offers subscribe, getState and dispatch(action) with a reducer-like structure.
+769. Actions are plain objects such as MOVE, UNDO, REDO, NEW_GAME, SET_SETTING and RESIGN.
+770. Every state change goes through dispatch so it can be logged, tested and replayed.
+771. The renderer is a set of small functions: renderBoard, renderPieces, renderPanels, renderHistory, renderBadges, renderDialogs.
+772. Rendering is idempotent: calling a render function twice with the same state produces the same DOM.
+773. Input handlers translate DOM events into actions; they never contain game logic.
+774. The UI shell wires everything together and owns initialisation and teardown.
+775. Wrap all code in a module pattern or an IIFE so nothing leaks into the global scope.
+776. Use clear section comments in the same order as the phases in this prompt.
+777. Use consistent naming and small, focused functions of at most about 40 lines each.
+778. No dead code, no duplicated logic, no commented-out code and no magic numbers; use named constants.
+779. Defensive coding: validate all inputs and wrap risky code in try/catch with specific handling.
+780. Zero console errors or warnings on load and during a full game.
+781. Provide a single CONFIG object at the top that holds all tunable values (depths, timings, sizes, limits).
+782. Provide a single THEMES table, a single TRANSLATIONS table, a single PUZZLES table and a single OPENINGS table.
+783. Add JSDoc comments to every public function describing parameters, return values and side effects.
+784. Keep cyclomatic complexity low; split complex functions into named helpers.
+785. Separate the Worker source into a clearly marked string or function that is serialised into the Blob.
+786. The Worker code includes its own copy of the engine, generated from the same source functions via toString to avoid divergence.
+787. Use a build-free approach to share code between main thread and Worker: define the engine as a function whose source is reused.
+788. Keep the public debug API minimal and documented in comments.
+789. Use Object.freeze for constants and configuration where appropriate.
+790. Use Map and Set for lookups instead of object keys when keys are not strings.
+791. Avoid global mutable state outside the store, the audio module and the animation queue.
+792. Name every event handler and avoid anonymous inline functions for non-trivial logic.
+793. Remove all unused variables, parameters and CSS rules before final output.
+794. Keep CSS organised: variables, base, layout, components, themes, animations, responsive, print, utilities.
+795. Keep CSS selectors shallow and class-based, with a consistent naming scheme (BEM-like).
+796. Avoid !important except to override user preference media queries, with a comment explaining each use.
+797. Keep HTML clean: a header, a main area with the board section and the side panels, and dialogs at the end.
+798. Use data attributes (data-row, data-col, data-piece) for rendering and testing hooks.
+799. Use template literals and small helper functions to build repeated markup; never build markup by naive string concatenation of user text.
+800. Use a tiny DOM helper (el(tag, attrs, children)) for readable element creation.
+801. All magic strings (piece types, player names, statuses) are constants in one place.
+802. Provide a clear, documented data model for Piece, Move, GameState, Settings and PuzzleDefinition.
+803. Add inline examples in comments for tricky functions such as the chain generator and the notation builder.
+804. Use consistent error handling: engine returns error objects, UI turns them into toasts.
+805. Avoid recursion depth issues: the search depth is bounded and the chain generator is bounded to 12.
+806. Use early returns to keep nesting at most 3 levels.
+807. Use descriptive variable names; no single-letter names except common loop indices and coordinates r, c.
+808. Keep each module's public interface small and documented at the top of its section.
+809. Write the code so that a new developer can find any feature by searching its name from this prompt.
+810. Include a short README-style comment block at the top of the file describing the structure and how to run the self-tests.
+811. Include a table of contents comment listing all code sections in order.
+812. Include a changelog comment listing what changed from the previous build and which bugs were fixed.
+813. Keep the file well organised so it can later be split into modules with minimal effort.
+## [R] PHASE 13 - AUTOMATED SELF-TESTS (runSelfTests)
+814. Provide runSelfTests() callable from the console and from the debug overlay.
+815. runSelfTests() runs at least 120 named scenarios and prints a PASS or FAIL line for each, plus a final summary.
+816. Group tests by area: engine, AI, UI state, badges, controls, settings, i18n, audio, accessibility, regressions.
+817. Provide a tiny assertion helper (assertEqual, assertTrue, assertThrows) with readable failure messages.
+818. Tests are independent and reset state before each scenario.
+819. Tests never call real timers; use injected clocks and seeded random generators.
+820. Tests for the engine run against hand-written diagrams using fromDiagram.
+821. Tests for badges verify the pure function renderBadges against many states.
+822. Tests for the Worker use a synchronous in-process fake to remain deterministic.
+823. Tests for the UI run against a detached DOM subtree so they do not disturb the live page.
+824. Regression test: no "Computer thinking..." badge at start in either mode.
+825. Regression test: no "Capture required!" badge at start in either mode.
+826. Regression test: Difficulty is disabled and dimmed in 2 Players mode.
+827. Regression test: Undo is disabled at the start and enabled after the first move.
+828. Regression test: Hint is disabled during AI thinking and after game over.
+829. Regression test: counters equal the board after 500 random moves.
+830. Regression test: the history scrolls and lists every move exactly once.
+831. Regression test: the sound label matches the mute state after 20 toggles.
+832. Regression test: the board stays square and the labels aligned after flipping 10 times.
+833. Regression test: no stale pieces remain after captures and Undo/Redo cycles.
+834. Regression test: New Game resets every badge, timer, selection and history entry.
+835. Edge test: a king with two possible chain directions yields both legal moves.
+836. Edge test: a man on the last row cannot move further and is promoted only upon arrival.
+837. Edge test: a piece adjacent to the edge cannot be jumped.
+838. Edge test: a chain that would require jumping an own piece is rejected.
+839. Edge test: a chain that revisits a captured piece is rejected.
+840. Edge test: promotion by a quiet move ends the turn and flips the player.
+841. Edge test: promotion by a capture ends the chain even if more jumps would otherwise exist.
+842. Edge test: after a draw offer is declined, the game continues normally.
+843. Edge test: a player with only blocked pieces loses immediately on their turn.
+844. Edge test: the 40-move counter pauses neither on king moves nor on undo.
+845. Edge test: the repetition counter is rebuilt correctly after Undo.
+846. Edge test: loading a position with the opponent to move works for puzzles.
+847. Edge test: serialising a game in progress during a mid-chain state is refused with a clear message.
+848. Edge test: very fast tapping on a square never produces two moves.
+849. Edge test: toggling language during an animation does not break the animation or the state.
+850. Edge test: switching theme during a game does not change any game state.
+851. Edge test: resizing the window during an AI search does not affect the result.
+852. Edge test: switching tabs during an AI search pauses and then resumes without errors.
+853. Edge test: starting a new game during an AI search cancels the search and applies no stale move.
+854. Edge test: importing a game with an illegal move is rejected at the exact move index.
+855. AI test: the AI never plays a move that the engine rejects over 5000 positions.
+856. AI test: the AI always captures when a capture is mandatory.
+857. AI test: the AI finds a forced win in two in at least 20 curated puzzles.
+858. AI test: the AI does not blunder a piece to a simple one-move capture in 100 sampled positions at Hard.
+859. AI test: Easy sometimes loses material and Master rarely does over 50 games each.
+860. AI test: the time budget is respected within 20 percent at every level.
+861. AI test: node counts and depth are reported and consistent.
+862. UI test: every control id referenced in code exists in the HTML.
+863. UI test: every translation key referenced in code exists in all languages.
+864. UI test: every dialog opens, traps focus and closes correctly.
+865. UI test: every icon-only button has an accessible name.
+866. UI test: no element has a duplicate id.
+867. UI test: contrast ratios of the main text and button colours meet the thresholds in every theme.
+868. UI test: reduced-motion mode removes all non-essential animations.
+869. UI test: RTL mode sets dir and flips panels without flipping the board.
+870. Performance test: rendering a move takes under 5 ms on average in the test environment.
+871. Performance test: 200 AI moves at Medium complete without frame drops in Watch mode.
+872. Settings test: clamped values never exceed their allowed range.
+873. Settings test: Reset to defaults restores every setting and updates the UI.
+874. Settings test: the Casual variant never leaks into the standard variant after switching back.
+875. Clock test: clocks pause during dialogs, previews and game over.
+876. Clock test: the increment is added exactly once per completed move.
+877. Clock test: the low-time warning triggers at 30 seconds exactly once.
+878. Notation test: every legal move in 100 random games round-trips through moveToNotation and notationToMove.
+879. Notation test: multi-jump notation lists every landing square.
+880. Export test: export then import reproduces the same game at every history step.
+881. Replay test: the replay reproduces the exact sequence of captured counts.
+882. Analysis test: the analysis labels a clearly losing move as a Blunder in a curated example.
+883. Training test: each puzzle's solution line is legal and wins material as claimed.
+884. Training test: Show Solution plays the line and leaves the puzzle in a solved state.
+885. Accessibility test: every square has an accessible name matching its content.
+886. Accessibility test: announcements are queued, not duplicated, and never exceed one per 300 ms.
+887. Accessibility test: focus is never lost after a move, a dialog close or a theme change.
+888. Robustness test: the global error handler catches a thrown error inside an event handler and the game continues.
+889. Robustness test: a failing clipboard write shows the manual-copy fallback.
+890. Robustness test: a missing AudioContext leaves the game fully playable.
+891. Robustness test: an exception in the renderer triggers a safe full re-render from state.
+## [U] PHASE 14 - RELEASE READINESS AND DEFINITION OF DONE
+892. A feature is done only when it is implemented, reachable from the UI, translated, accessible and covered by a self-test.
+893. The game must be playable end to end by a first-time user with no instructions in under one minute.
+894. The first screen shows the board, the turn indicator and a clear New Game button without scrolling on a 360 px phone.
+895. The default Vs Computer game starts immediately; the New Game dialog is optional and never shown automatically.
+896. The first-launch tutorial is offered once as a dismissible card, never as a blocking modal.
+897. Closing the browser tab never throws errors; unload handlers are minimal and safe.
+898. Every dialog has a visible title, a close button and a primary action with a clear label.
+899. Every confirmation dialog states the consequence in one short sentence and offers Cancel as the default focus.
+900. Every toast message is under 80 characters in English and translatable.
+901. Every error message tells the user what happened and what they can do next.
+902. No UI text contains jargon such as "state", "dispatch" or "invariant" outside the debug overlay.
+903. The debug overlay is clearly separated, visually distinct and never shown to normal users.
+904. The game never shows a blank screen; if initialisation fails, a friendly fallback message with a Reload button is shown.
+905. The game never leaves the user in a state where no control works; the Restart control is always reachable.
+906. Every long-running action shows progress or a busy indicator within 200 ms.
+907. All animations can be skipped by tapping the board once, which finishes the current animation instantly.
+908. Every colour used in the UI is defined as a variable and appears in at least one theme definition.
+909. Every icon is used at least once and has a consistent stroke width and size grid.
+910. All user-facing numbers (counts, clocks, ratings) update live and never show stale values.
+911. All user-facing lists (history, puzzles, lessons, statistics) handle zero, one and many items gracefully.
+912. The Move History handles games of 200 moves without slowing the page or breaking layout.
+913. The Move History uses virtualisation or capped rendering beyond 300 entries while keeping scroll position stable.
+914. The Move History can be copied as plain text with one click.
+915. The page title updates to reflect state, for example "Red to move - Classic Checkers".
+916. The page title returns to the default when the game is not in progress.
+917. The favicon changes to a small crown when a king is created, for 3 seconds, only if the tab is hidden.
+918. A tab-hidden notification is limited to the title change; no system notifications are requested.
+919. The game remembers the last used mode, side, difficulty and settings for the session when starting a new game.
+920. The game never changes the player's chosen settings without a clear action by the player.
+921. The game never auto-resigns, auto-draws or auto-undoes any move except where the rules require it.
+922. All time-dependent behaviour uses a monotonic clock (performance.now) rather than Date.now to avoid system clock changes.
+923. All random behaviour uses the seeded generator in test mode and Math.random otherwise, through one wrapper function.
+924. All asynchronous code uses a single, consistent pattern (callbacks with ids or promises), not a mixture.
+925. All timers are created through one scheduler helper that tracks them for cleanup.
+926. All event listeners are attached through one helper that tracks them for cleanup.
+927. All DOM queries are cached once at startup in a single references object.
+928. All dialogs are created from one reusable factory so behaviour and accessibility are consistent.
+929. All buttons are created from one reusable factory with consistent classes and ARIA attributes.
+930. All settings controls are created from small reusable factories (toggle, select, slider, segmented).
+931. All themes pass an automated contrast check at startup in debug mode and log failures.
+932. All SVG icons include role="img" with an accessible name, or aria-hidden="true" when decorative.
+933. All images and icons scale crisply on high-DPI screens.
+934. The game remains usable at 25 percent CPU throttle with reduced effects enabled.
+935. The game remains usable on a 2018-era mid-range phone with the Hard level.
+936. The AI's level names and descriptions are consistent everywhere they appear.
+937. The statistics, rating and history numbers are consistent across dialogs and panels.
+938. The game rules text in Help is consistent with the engine's real behaviour and is verified by tests that quote the same rule names.
+939. The game never uses the word "checkmate"; it uses "win" and "blockade" where appropriate.
+940. The game never refers to Red and Black pieces by any other colour name than Red and Black.
+941. The keyboard shortcut list in Help is generated from the same table used by the key handler.
+942. The translation table is the only place where UI text is defined; no hard-coded text exists in code except debug strings.
+943. The code contains no references to any third-party brand, product or asset.
+944. The code contains no personal data, tracking identifiers or network URLs except namespace strings in SVG.
+945. Namespace strings (for SVG) are the only URLs permitted and are never fetched.
+946. The final file has consistent line endings and ends with a newline.
+947. The final file validates as well-formed HTML5 with a doctype and no unclosed elements.
+948. The final file passes a basic HTML validation: unique ids, proper nesting, valid attributes and no obsolete tags.
+949. The final file passes a basic CSS check: no invalid properties, no unmatched braces and no unused variables.
+950. The final file passes a basic JavaScript check: no undefined identifiers, no duplicate declarations and no unreachable code.
+951. The final file runs correctly with strict mode and with scripts at the end of the body.
+952. The final file's total size is reported at the end of the answer in kilobytes, estimated.
+953. The final answer lists the count of self-tests and the count of puzzles, lessons, openings and languages included.
+954. The final answer lists any requirement that could not be met, with a one-line reason, instead of hiding it.
+955. The final answer includes the keyboard shortcuts and the debug shortcut in the QA checklist.
+956. The final answer includes a "known limitations" list that is honest, short and does not repeat the bugs fixed.
+957. The final answer must not include marketing language, emojis in the code or celebratory phrases.
+958. The final answer must be directly usable: copy the code block, save as checkers.html, open in a browser, and play.
+959. The game never shows more than one dialog at a time; opening a second dialog queues it or replaces the first deliberately.
+960. The game never plays a sound or an animation for an action that was rejected as illegal, except the error cue.
+961. The game never changes the board orientation on its own except when auto-flip is enabled in 2 Players mode.
+962. The game treats a user's repeated identical invalid taps as a hint to display the legal-move highlights briefly.
+963. The game provides a final quality gate: runSelfTests() must print zero FAIL lines before the answer is sent.
+## [S] FINAL OUTPUT FORMAT (STRICT)
+964. Part A: a 10-line architecture summary listing the modules and their responsibilities.
+965. Part B: a list of every assumption you made, one line each, numbered.
+966. Part C: a phase-by-phase PASS or FAIL result list with a short evidence note for each phase.
+967. Part D: the COMPLETE final code in ONE code block with nothing omitted, starting with the README-style comment block.
+968. Part E: a manual QA checklist with at least 60 items I can tick off, grouped by area.
+969. Part F: the exact steps to run the game, which are only: save as checkers.html and open it in a browser.
+970. Part G: the list of the self-test groups and how to run them from the console.
+971. Part H: a table mapping each of sections A to R to the code sections that implement them.
+972. Part I: three recommendations for future improvements, each with a one-line justification.
+973. Write all explanations in English, short and precise, with no filler or marketing language.
+974. Do not describe what you "would" do; describe what the code does.
+975. Do not output pseudo-code in place of real code anywhere.
+976. Do not output multiple alternative versions of the game; output exactly one final version.
+977. Do not ask me questions before delivering; make reasonable assumptions and list them in Part B.
+978. If the code is too long for one reply, deliver it in numbered parts and make each part a faithful, gap-free continuation of the previous one.
+979. When splitting, never split in the middle of a function, a CSS rule or an HTML element.
+980. When splitting, end each part with a line "CONTINUE FROM: <name of the next function or section>".
+981. When splitting, the final part ends with the line "END OF FILE" as a comment and a complete closing html tag.
+## [T] FINAL SELF-REVIEW BEFORE REPLYING
+982. Re-read the code and confirm forced capture works in every situation, including for kings and mid-chain.
+983. Confirm multi-jump chains and the promotion end-of-turn logic are correct on at least five hand-traced positions.
+984. Confirm Undo and Redo are exact in both modes, including with the clock running and mid-animation.
+985. Confirm the AI never freezes the page, never returns an illegal move and respects its time budget.
+986. Confirm status badges appear only when relevant and that Difficulty is disabled in 2 Players mode.
+987. Confirm the layout at 320, 360, 768 and 1440 px widths, in portrait and landscape.
+988. Confirm keyboard-only play from the first move to the game-over dialog.
+989. Confirm there are zero console errors, zero warnings and zero external requests.
+990. Confirm that every control referenced in the code exists in the HTML and every handler is attached once.
+991. Confirm that every translation key exists in English, Urdu and Hindi.
+992. Confirm that the board squares are perfectly square and labels stay aligned after flipping.
+993. Confirm that the Sound button label matches the real mute state in every path.
+994. Confirm the file contains no placeholder, no TODO and no omitted section.
+995. Confirm that the self-tests exist, run and would pass when traced through the code.
+996. Confirm that the file is a single HTML document that opens correctly from the local disk.
+997. Confirm that no localStorage, sessionStorage, cookie or network API is used anywhere.
+998. Confirm that all numbered requirements from this prompt are implemented or explicitly listed as impossible in Part B.
+999. If any check fails, fix it BEFORE replying; do not report a known failure as a limitation.
+1000. Deliver the complete, working, polished product now. Do not apologize and do not add filler.
+=====================================================================

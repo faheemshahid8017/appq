@@ -1,0 +1,8 @@
+{
+  "name": "Classic Checkers (Draughts)",
+  "description": "Standard American Checkers with mandatory captures, multi-jumps, AI opponent, training puzzles, and English/Urdu/Hindi support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,504 @@
+{
+  "entities": {
+    "PrivateUser": {
+      "title": "PrivateUser",
+      "description": "Private user account record storing PII such as email, readable and writable only by the owning user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified account email address.",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of account creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Public non-PII player profile storing display name, avatar crest, bio, XP, level, rating, and game statistics.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player display name.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "avatarId": {
+          "type": "string",
+          "description": "Preset crest avatar identifier.",
+          "enum": ["crown", "shield", "knight", "diamond", "flame", "owl", "star", "fox"]
+        },
+        "bio": {
+          "type": "string",
+          "description": "Short player status or bio.",
+          "maxLength": 120
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Total experience points earned."
+        },
+        "level": {
+          "type": "integer",
+          "description": "Player level derived from XP (1 to 50)."
+        },
+        "elo": {
+          "type": "integer",
+          "description": "Player rating (100 to 4000)."
+        },
+        "wins": {
+          "type": "integer",
+          "description": "Total wins."
+        },
+        "losses": {
+          "type": "integer",
+          "description": "Total losses."
+        },
+        "draws": {
+          "type": "integer",
+          "description": "Total draws."
+        },
+        "gamesPlayed": {
+          "type": "integer",
+          "description": "Total completed games."
+        },
+        "onlineWins": {
+          "type": "integer",
+          "description": "Wins in online matches."
+        },
+        "onlineLosses": {
+          "type": "integer",
+          "description": "Losses in online matches."
+        },
+        "onlineDraws": {
+          "type": "integer",
+          "description": "Draws in online matches."
+        },
+        "currentStreak": {
+          "type": "integer",
+          "description": "Current win streak."
+        },
+        "longestStreak": {
+          "type": "integer",
+          "description": "Longest win streak."
+        },
+        "puzzlesSolved": {
+          "type": "integer",
+          "description": "Total tactical puzzles solved."
+        },
+        "beatExpert": {
+          "type": "boolean",
+          "description": "Whether player has beaten Expert or Grandmaster AI."
+        },
+        "multiJumpWin": {
+          "type": "boolean",
+          "description": "Whether player has executed a multi-jump capture."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "avatarId",
+        "bio",
+        "xp",
+        "level",
+        "elo",
+        "wins",
+        "losses",
+        "draws",
+        "gamesPlayed",
+        "onlineWins",
+        "onlineLosses",
+        "onlineDraws",
+        "currentStreak",
+        "longestStreak",
+        "puzzlesSolved",
+        "beatExpert",
+        "multiJumpWin",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MatchRecordDoc": {
+      "title": "MatchRecordDoc",
+      "description": "Immutable completed match history entry under a player profile.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Profile owner UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["ai", "local", "online"],
+          "description": "Game mode."
+        },
+        "result": {
+          "type": "string",
+          "enum": ["win", "loss", "draw"],
+          "description": "Outcome for the profile owner."
+        },
+        "opponentName": {
+          "type": "string",
+          "description": "Opponent label.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "movesCount": {
+          "type": "integer",
+          "description": "Total half-moves played."
+        },
+        "xpEarned": {
+          "type": "integer",
+          "description": "XP awarded for this match."
+        },
+        "eloDelta": {
+          "type": "integer",
+          "description": "Rating change for this match."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the match was recorded."
+        }
+      },
+      "required": ["ownerId", "mode", "result", "opponentName", "movesCount", "xpEarned", "eloDelta", "createdAt"]
+    },
+    "OnlineRoom": {
+      "title": "OnlineRoom",
+      "description": "Real-time multiplayer checkers room shared between two friends via 6-character code.",
+      "type": "object",
+      "properties": {
+        "roomCode": {
+          "type": "string",
+          "description": "6-character uppercase room code matching document ID.",
+          "minLength": 6,
+          "maxLength": 6,
+          "pattern": "^[A-Z0-9]{6}$"
+        },
+        "hostUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hostName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "hostAvatar": {
+          "type": "string",
+          "enum": ["crown", "shield", "knight", "diamond", "flame", "owl", "star", "fox"]
+        },
+        "hostLevel": {
+          "type": "integer"
+        },
+        "hostElo": {
+          "type": "integer"
+        },
+        "hostSide": {
+          "type": "integer",
+          "enum": [1, 2]
+        },
+        "guestUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "guestName": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "guestAvatar": {
+          "type": "string",
+          "enum": ["", "crown", "shield", "knight", "diamond", "flame", "owl", "star", "fox"]
+        },
+        "guestLevel": {
+          "type": "integer"
+        },
+        "guestElo": {
+          "type": "integer"
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Bounded list of 1 or 2 participant UIDs."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["waiting", "playing", "win", "draw", "abandoned"]
+        },
+        "boardStr": {
+          "type": "string",
+          "description": "64-character board state string using digits 0-4.",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-4]{64}$"
+        },
+        "currentPlayer": {
+          "type": "integer",
+          "enum": [1, 2]
+        },
+        "moveCount": {
+          "type": "integer"
+        },
+        "noProgressCount": {
+          "type": "integer"
+        },
+        "winner": {
+          "type": "integer",
+          "enum": [0, 1, 2]
+        },
+        "reason": {
+          "type": "string",
+          "enum": ["", "capture", "blockade", "timeout", "resign", "agreement", "repetition", "forty_move"]
+        },
+        "drawOfferedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "clockMinutes": {
+          "type": "integer",
+          "enum": [0, 3, 5, 10]
+        },
+        "incrementSeconds": {
+          "type": "integer",
+          "enum": [0, 2, 5]
+        },
+        "redClockMs": {
+          "type": "integer"
+        },
+        "blackClockMs": {
+          "type": "integer"
+        },
+        "lastMoveNotation": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "lastMoveFrom": {
+          "type": "integer"
+        },
+        "lastMoveTo": {
+          "type": "integer"
+        },
+        "lastMovePath": {
+          "type": "array",
+          "description": "Bounded sequence of square numbers (max 13)."
+        },
+        "lastMoveCaptures": {
+          "type": "array",
+          "description": "Bounded sequence of captured square numbers (max 12)."
+        },
+        "lastMovePromotes": {
+          "type": "boolean"
+        },
+        "lastMovePlayer": {
+          "type": "integer",
+          "enum": [0, 1, 2]
+        },
+        "rematchRoomCode": {
+          "type": "string",
+          "maxLength": 6
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "roomCode",
+        "hostUid",
+        "hostName",
+        "hostAvatar",
+        "hostLevel",
+        "hostElo",
+        "hostSide",
+        "guestUid",
+        "guestName",
+        "guestAvatar",
+        "guestLevel",
+        "guestElo",
+        "memberUids",
+        "status",
+        "boardStr",
+        "currentPlayer",
+        "moveCount",
+        "noProgressCount",
+        "winner",
+        "reason",
+        "drawOfferedBy",
+        "clockMinutes",
+        "incrementSeconds",
+        "redClockMs",
+        "blackClockMs",
+        "lastMoveNotation",
+        "lastMoveFrom",
+        "lastMoveTo",
+        "lastMovePath",
+        "lastMoveCaptures",
+        "lastMovePromotes",
+        "lastMovePlayer",
+        "rematchRoomCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoomMove": {
+      "title": "RoomMove",
+      "description": "Single immutable move record synced atomically with parent OnlineRoom moveCount.",
+      "type": "object",
+      "properties": {
+        "moveIndex": {
+          "type": "integer"
+        },
+        "player": {
+          "type": "integer",
+          "enum": [1, 2]
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "notation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "from": {
+          "type": "integer"
+        },
+        "to": {
+          "type": "integer"
+        },
+        "path": {
+          "type": "array"
+        },
+        "captures": {
+          "type": "array"
+        },
+        "promotes": {
+          "type": "boolean"
+        },
+        "boardStr": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-4]{64}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "moveIndex",
+        "player",
+        "authorUid",
+        "notation",
+        "from",
+        "to",
+        "path",
+        "captures",
+        "promotes",
+        "boardStr",
+        "createdAt"
+      ]
+    },
+    "RoomEmote": {
+      "title": "RoomEmote",
+      "description": "Preset friendly reaction sent by a room participant.",
+      "type": "object",
+      "properties": {
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "code": {
+          "type": "string",
+          "enum": ["hello", "good_luck", "nice_move", "wow", "gg", "rematch"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["authorUid", "authorName", "code", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PrivateUser" },
+      "description": "Owner-only private account document storing email PII."
+    },
+    "/profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Public non-PII player profile with display name, crest avatar, XP, level, rating, and win/loss stats."
+    },
+    "/profiles/{userId}/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRecordDoc" },
+      "description": "Immutable completed match history entries owned by the user."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/OnlineRoom" },
+      "description": "Live multiplayer checkers rooms indexed by 6-character invite code."
+    },
+    "/rooms/{roomId}/moves/{moveId}": {
+      "schema": { "$ref": "#/entities/RoomMove" },
+      "description": "Immutable move log subcollection synchronized atomically with the parent room."
+    },
+    "/rooms/{roomId}/emotes/{emoteId}": {
+      "schema": { "$ref": "#/entities/RoomEmote" },
+      "description": "Preset friendly reactions between the two players in a room."
+    }
+  }
+}
